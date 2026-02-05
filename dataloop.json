@@ -1,8 +1,9 @@
 {
   "name": "presidio-pii-detector",
   "displayName": "Presidio PII Detector",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Detect and anonymize PII (Personally Identifiable Information) in text using Microsoft Presidio.",
+  "icon": "https://raw.githubusercontent.com/microsoft/presidio/main/docs/assets/ms_icon.png",
   "scope": "project",
   "codebase": {
     "type": "git",
@@ -76,6 +77,24 @@
             "maxReplicas": 2
           }
         }
+      }
+    ],
+    "pipelineNodes": [
+      {
+        "name": "Presidio PII Detect",
+        "invoke": {
+          "type": "function",
+          "namespace": "presidio-pii-service.detect_pii"
+        },
+        "categories": ["pii", "text-processing", "security"]
+      },
+      {
+        "name": "Presidio PII Redact",
+        "invoke": {
+          "type": "function",
+          "namespace": "presidio-pii-service.detect_and_redact"
+        },
+        "categories": ["pii", "text-processing", "security"]
       }
     ]
   }
