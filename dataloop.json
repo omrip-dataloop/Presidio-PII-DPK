@@ -1,7 +1,7 @@
 {
   "name": "presidio-pii-detector",
   "displayName": "Presidio PII Detector",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Detect and anonymize PII (Personally Identifiable Information) in text using Microsoft Presidio.",
   "icon": "https://raw.githubusercontent.com/microsoft/presidio/main/docs/assets/ms_icon.png",
   "scope": "project",
